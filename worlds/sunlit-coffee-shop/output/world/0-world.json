@@ -1,0 +1,40 @@
+{
+  "world_id": "8ff9478c-86ec-4e18-be0b-4db2c1ce322d",
+  "display_name": "",
+  "tags": null,
+  "assets": {
+    "mesh": {
+      "collider_mesh_url": "https://cdn.marble.worldlabs.ai/8ff9478c-86ec-4e18-be0b-4db2c1ce322d/955dffce.glb",
+      "hq_mesh_url": null,
+      "full_res_mesh_url": null
+    },
+    "imagery": {
+      "pano_url": "https://cdn.marble.worldlabs.ai/8ff9478c-86ec-4e18-be0b-4db2c1ce322d/b8aceca2-f0cf-4d65-af1f-890baf45732a_panos/rgb_0.png"
+    },
+    "splats": {
+      "spz_urls": {
+        "500k": "https://cdn.marble.worldlabs.ai/8ff9478c-86ec-4e18-be0b-4db2c1ce322d/f37e38ec-efb1-4151-9dc3-e0f2eace063b_ceramic_500k.spz",
+        "100k": "https://cdn.marble.worldlabs.ai/8ff9478c-86ec-4e18-be0b-4db2c1ce322d/d9f41be1-f56a-4f55-888a-d2c6023acc07_dust_100k.spz",
+        "150k": "https://cdn.marble.worldlabs.ai/8ff9478c-86ec-4e18-be0b-4db2c1ce322d/b4a65ee2-b891-420b-bbca-23d7d1f67e63_ceramic_150k.spz",
+        "full_res": "https://cdn.marble.worldlabs.ai/8ff9478c-86ec-4e18-be0b-4db2c1ce322d/34b6b25e-5d24-4ba9-895f-6e04805b2b09_ceramic.spz"
+      },
+      "semantics_metadata": {
+        "metric_scale_factor": 1.3793812,
+        "ground_plane_offset": 1.3635296
+      }
+    },
+    "thumbnail_url": "https://cdn.marble.worldlabs.ai/8ff9478c-86ec-4e18-be0b-4db2c1ce322d/a7844621-f45d-43f1-a7a2-ce2ca76ccffa_sand_mpi/thumbnail.webp",
+    "caption": "The scene is a photorealistic, cozy small coffee shop interior, exuding a warm and inviting atmosphere. The overall tone is tranquil and welcoming, bathed in the soft glow of late afternoon sunlight. The compact space maintains cohesive cream walls and warm wood finishes throughout, creating a harmonious aesthetic. A small entrance area is positioned to the left of the prominent street windows, featuring a simple wooden door that seamlessly integrates with the surrounding decor. To the right of the counter, the oak-paneled facade continues, wrapping around a corner to reveal additional shelving units, displaying an assortment of coffee-related merchandise such as branded mugs and bags of specialty beans. Further into the shop, beyond the pastry display, a compact, yet fully functional, barista station is located, equipped with additional espresso machines and a dedicated area for drink preparation, maintaining the shop's efficiency. The honey-colored wooden floor extends uniformly across the entire space, reflecting the warm amber lighting and the intricate shadows cast by leaves and window frames, which stretch across the floor and up the counter. The cream-colored walls, adorned with occasional framed botanical prints, enhance the natural, earthy feel of the interior, while subtle acoustic paneling is integrated into the ceiling to ensure a pleasant and quiet environment for patrons. The 360 scene is faultless."
+  },
+  "created_at": null,
+  "updated_at": null,
+  "permission": {
+    "public": false,
+    "allowed_readers": [],
+    "allowed_writers": [],
+    "allow_id_access": false
+  },
+  "world_prompt": null,
+  "world_marble_url": "https://marble.worldlabs.ai/world/8ff9478c-86ec-4e18-be0b-4db2c1ce322d",
+  "model": null
+}
