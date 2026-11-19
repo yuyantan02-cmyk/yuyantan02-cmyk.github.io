@@ -1,0 +1,40 @@
+{
+  "world_id": "b07d2d48-448c-4c34-9591-98dac7e4981f",
+  "display_name": "",
+  "tags": null,
+  "assets": {
+    "mesh": {
+      "collider_mesh_url": "https://cdn.marble.worldlabs.ai/b07d2d48-448c-4c34-9591-98dac7e4981f/54243744.glb",
+      "hq_mesh_url": null,
+      "full_res_mesh_url": null
+    },
+    "imagery": {
+      "pano_url": "https://cdn.marble.worldlabs.ai/b07d2d48-448c-4c34-9591-98dac7e4981f/a018ff1c-277d-413b-a1db-b6475d6acdea_panos/rgb_0.png"
+    },
+    "splats": {
+      "spz_urls": {
+        "500k": "https://cdn.marble.worldlabs.ai/b07d2d48-448c-4c34-9591-98dac7e4981f/643222f5-95a5-4a3a-bfbd-da051a30d9f1_ceramic_500k.spz",
+        "100k": "https://cdn.marble.worldlabs.ai/b07d2d48-448c-4c34-9591-98dac7e4981f/c1cc6cfc-2afa-4136-a6f1-18276022f14f_dust_100k.spz",
+        "150k": "https://cdn.marble.worldlabs.ai/b07d2d48-448c-4c34-9591-98dac7e4981f/e5e09da6-14d1-40d5-86e8-358be2b56d53_ceramic_150k.spz",
+        "full_res": "https://cdn.marble.worldlabs.ai/b07d2d48-448c-4c34-9591-98dac7e4981f/f5b6d223-a76d-4a6c-8c0c-dfecb3898d7d_ceramic.spz"
+      },
+      "semantics_metadata": {
+        "metric_scale_factor": 2.3686244,
+        "ground_plane_offset": 1.6713771
+      }
+    },
+    "thumbnail_url": "https://cdn.marble.worldlabs.ai/b07d2d48-448c-4c34-9591-98dac7e4981f/a2c3a2ba-2454-4866-9aad-8f9b175f1622_sand_mpi/thumbnail.webp",
+    "caption": "The scene is a highly detailed pastel indoor children's soft play center, presented as an elevated three-quarter architectural cutaway miniature, rendered with a realistic style and conveying a cheerful, inviting tone. The compact rectangular layout features white padded structural posts and beams throughout. The two-story soft play structure occupies the rear half of the space, featuring a mint turquoise upper facade with two oval white-rimmed windows, adorned with cute cartoon bunny graphics and a pastel rainbow 'welcome' graphic. Soft pink upper platforms and yellow climbing shelves are integrated into the second level. A pink spiral slide is centrally located on the left, descending into a densely filled ball pit comprising white, mint, and pale blue balls, with yellow metal safety rails at the slide's entrance. Within the ball pit, a large blue and a pink textured play ball are present, while white padded steps ascend from the pit on the right side. A cream sofa with a small yellow pillow is positioned at the foreground center, facing a circular blue and pink rug and a black flat-screen monitor opposite it. The walls are covered with light blue cartoon rabbit wallpaper, and the perimeter padding is striped in white, pink, and mint. The entire play center is bathed in bright, soft indoor lighting, showcasing realistic soft vinyl and plastic materials in a vibrant pastel candy color palette. Expanding beyond the visible section, matching compact soft play corridors and padded play platforms extend to complete the hidden areas, maintaining the consistent aesthetic and small scale. The 360 scene is faultless."
+  },
+  "created_at": null,
+  "updated_at": null,
+  "permission": {
+    "public": false,
+    "allowed_readers": [],
+    "allowed_writers": [],
+    "allow_id_access": false
+  },
+  "world_prompt": null,
+  "world_marble_url": "https://marble.worldlabs.ai/world/b07d2d48-448c-4c34-9591-98dac7e4981f",
+  "model": null
+}
