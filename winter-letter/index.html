@@ -144,9 +144,10 @@ body:not([data-scene=tree]) .look-rail,:is(.gift-mode,.preview-mode,.clear-scree
 
 
 .tree-boot-frame{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:#09051c url("./media-v2/tree-poster.jpg") center / auto 100% no-repeat}
+  background:#09051c}
+.tree-boot-frame img{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:767px){
-  .tree-boot-frame{background-size:cover}
+  .tree-boot-frame img{object-fit:cover}
   .editor :is(.field input,.field textarea,.photo-detail input){font-size:16px}
 }
 </style></head>
@@ -155,7 +156,7 @@ body:not([data-scene=tree]) .look-rail,:is(.gift-mode,.preview-mode,.clear-scree
 <nav class="look-rail" aria-label="圣诞树款式"><button type="button" data-scene-preset="moonlit" style="--swatch:#c4e6ff" aria-pressed="false">月下飞雪</button><button type="button" data-scene-preset="rose" style="--swatch:#ffd0d1" aria-pressed="false">玫瑰香槟</button><button type="button" data-scene-preset="forest" style="--swatch:#a5f4cd" aria-pressed="false">翡翠烛光</button><button type="button" data-scene-preset="nocturne" style="--swatch:#c6acff" aria-pressed="false">紫雾星云</button><button type="button" data-scene-preset="winter" style="--swatch:#ffc0a4" aria-pressed="false">红曜金雪</button></nav>
 <main class="exhibition">
   <section id="envelope-scene" class="envelope-scene" aria-label="火漆信封" hidden><canvas aria-hidden="true"></canvas><button id="seal-open" aria-label="点一下火漆，拆开这封信" disabled></button><p id="envelope-hint" role="status">正在取信…</p></section><div id="gift-transition" class="gift-transition" aria-hidden="true" hidden></div>
-  <section id="tree-scene" class="tree-scene" aria-label="圣诞树"><div id="tree-boot-frame" class="tree-boot-frame" aria-hidden="true"></div><canvas id="tree-canvas" tabindex="0" role="img" aria-label="粒子圣诞树，可拖动旋转，方向键也可旋转"></canvas><button id="begin-btn" class="begin-btn">打开</button><div id="tree-letter" class="tree-letter" aria-hidden="true"><h1>Christmas Wishes</h1><div class="tree-greeting" tabindex="0" aria-label="圣诞祝福"><h2>Merry Christmas</h2><p id="tree-to" class="tree-to"></p><p id="tree-message" class="tree-message"></p><p id="tree-sign" class="tree-sign"></p></div></div></section>
+  <section id="tree-scene" class="tree-scene" aria-label="圣诞树"><div id="tree-boot-frame" class="tree-boot-frame" aria-hidden="true"><img src="./media-v2/tree-poster.jpg" fetchpriority="high" decoding="async" alt=""></div><canvas id="tree-canvas" tabindex="0" role="img" aria-label="粒子圣诞树，可拖动旋转，方向键也可旋转"></canvas><button id="begin-btn" class="begin-btn">打开</button><div id="tree-letter" class="tree-letter" aria-hidden="true"><h1>Christmas Wishes</h1><div class="tree-greeting" tabindex="0" aria-label="圣诞祝福"><h2>Merry Christmas</h2><p id="tree-to" class="tree-to"></p><p id="tree-message" class="tree-message"></p><p id="tree-sign" class="tree-sign"></p></div></div></section>
   <section id="card-scene" class="card-scene" aria-label="纸雕贺卡" hidden><div id="card-stage" class="card-stage"><canvas id="card-gl" class="card-gl" tabindex="0" role="img" aria-label="纸雕贺卡，移动鼠标可拨动窗景里的雪，拖动可转动纸卡，回车打开或合上"></canvas><div id="book-wrap" class="book-wrap"><div id="book" class="book">
     <div class="letter-sheet"><div class="letter-content"><p id="letter-to" class="letter-to"></p><h2 id="letter-title"></h2><p id="letter-message" class="letter-message"></p><div class="letter-sign"><span id="letter-sender"></span><time id="letter-date"></time></div></div></div>
     <div id="cover" class="cover"><div class="cover-front"><canvas id="cover-canvas" aria-hidden="true"></canvas><div id="cover-art" class="cover-art" aria-hidden="true" hidden></div><div class="cover-copy"><h2 id="cover-title"></h2><span id="cover-recipient"></span></div><button id="cover-open" class="cover-open">打开贺卡</button></div><div class="cover-back"><img id="inside-motif" alt="" hidden><span id="inside-year"></span></div></div>
@@ -386,7 +387,9 @@ var WinterTree = class {
   }
   frame(now){const dt=Math.min((now-(this.last||now))/1000,.035);this.last=now;if(!document.hidden&&this.active&&this.w&&this.h){if(this.started&&!this.paused){this.clock+=dt;if(this.elapsed<12){this.elapsed=Math.min(12,this.elapsed+dt*this.readState().speed/100);this.onProgress(this.elapsed);}if(this.readState().rotate&&this.elapsed>6&&!this.drag)this.angle+=dt*.04;this.dirty=true;}if(this.dirty&&(!this.drawTime||now-this.drawTime>32)){this.draw(this.ctx,this.w,this.h);this.drawTime=now;this.dirty=false;}}requestAnimationFrame(t=>this.frame(t));}
 };
-</script><script id="winter-gpu" src="./media-v2/engine.js" data-winter-source></script><script data-winter-source>(() => {
+</script><script id="winter-gpu" src="./media-v2/engine.js" defer data-winter-source></script><script data-winter-source>
+(() => {
+  const boot=()=>{(() => {
   'use strict';
   const C=WinterCore,$=id=>document.getElementById(id),sourceHTML='<!doctype html>\n'+document.documentElement.outerHTML;
   let seed={},artData={layouts:{},files:{}};
@@ -570,11 +573,11 @@ var WinterTree = class {
       assets.textContent=C.safeJSON(artData);
       const engine=doc.getElementById('winter-gpu');
       engine.removeAttribute('src');
+      engine.removeAttribute('defer');
       engine.textContent=engineCode;
       const styles=doc.querySelector('style[data-winter-source]');
       styles.textContent=styles.textContent.replace('/* WINTER_FULL_HAND_FACE */',
         '@font-face{font-family:LetterHand;src:url("'+embeddedFont+'") format("woff2");font-display:swap}');
-      styles.textContent=styles.textContent.replace('url("./media-v2/tree-poster.jpg")','none');
     }
     if(mode==='gift'){doc.body.dataset.scene='card';doc.body.classList.add('gift-mode','gift-running');doc.getElementById('tree-scene').hidden=true;doc.getElementById('card-scene').hidden=false;doc.getElementById('envelope-scene').hidden=false;const layout=artData.layouts[snapshot.cover],files={};if(layout)for(const[key,value]of Object.entries(artData.files))if(key.startsWith('/assets/cards/'+snapshot.cover+'/'))files[key]=value;doc.getElementById('art-data').textContent=C.safeJSON({layouts:layout?{[snapshot.cover]:layout}:{},files});}return'<!doctype html>\n'+doc.documentElement.outerHTML;}
   async function prepareExport(mode){
@@ -634,6 +637,17 @@ var WinterTree = class {
   }));
   syncSound();startMusic();
   Object.defineProperty(window,'WinterLetter',{value:{getState:()=>structuredClone(state),exportHTML:prepareExport,getStats:()=>({scene,editorOpen,open:cardOpen,viewing,giftFlow:giftFlow?.getStats(),paused:tree.paused,elapsed:tree.elapsed,save:fileSave.getStats(),music:{enabled:state.music,playing:!!musicTimer&&audio?.state==='running',context:audio?.state||'unavailable'},viewport:viewport.getStats(),photoCount:photoImages.filter(Boolean).length,storageProblem,pointCount:tree.points.length,treeRender:tree.getStats?.()||{renderer:'Canvas2D'},cardRender:cardHost?.getStats()}),seek:(t,clock)=>tree.seek(t,clock)},writable:false});
+})();
+
+  };
+  if(!document.querySelector('[data-winter-online]')){boot();return;}
+  window.addEventListener('DOMContentLoaded',()=>{
+    // Let the phone paint the tree image before synchronous WebGL compilation.
+    const poster=document.querySelector('#tree-boot-frame img');
+    const ready=poster?.decode?.().catch(()=>{})??Promise.resolve();
+    Promise.race([ready,new Promise(resolve=>setTimeout(resolve,900))])
+      .then(()=>requestAnimationFrame(()=>requestAnimationFrame(boot)));
+  },{once:true});
 })();
 </script>
 </body></html>
